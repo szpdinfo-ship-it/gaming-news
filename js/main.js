@@ -26,3 +26,46 @@ if (shareBtn) {
         });
     });
 }
+
+// --- KOMMENT SZEKCIÓ LOGIKA ---
+const commentForm = document.getElementById('comment-form');
+const commentInput = document.getElementById('comment-input');
+const commentsList = document.getElementById('comments-list');
+const commentCountDisplay = document.getElementById('comment-count');
+
+let commentCount = 0; // Ezzel számoljuk, hány komment van
+
+if (commentForm) {
+    // Figyeljük, ha valaki elküldi az űrlapot
+    commentForm.addEventListener('submit', (e) => {
+        e.preventDefault(); // Ez nagyon fontos! Megakadályozza, hogy az oldal újratöltsön küldéskor.
+
+        const commentText = commentInput.value.trim(); // Eltávolítjuk a felesleges szóközöket az elejéről/végéről
+
+        if (commentText !== '') {
+            // Létrehozunk egy új 'div' elemet a memóriában
+            const newComment = document.createElement('div');
+            newComment.classList.add('comment'); // Ráadjuk a CSS osztályt
+
+            // Aktuális dátum és idő lekérése
+            const now = new Date();
+            const timeString = now.toLocaleDateString('hu-HU') + ' ' + now.toLocaleTimeString('hu-HU', {hour: '2-digit', minute:'2-digit'});
+
+            // Beletesszük a tartalmat az új HTML elemünkbe
+            newComment.innerHTML = `
+                <div class="comment-header">Vendég • ${timeString}</div>
+                <div class="comment-body">${commentText}</div>
+            `;
+
+            // Belerakjuk a listába (a prepend() miatt a legújab kerül legfelülre)
+            commentsList.prepend(newComment);
+
+            // Növeljük a számlálót, és frissítjük a kijelzőt
+            commentCount++;
+            commentCountDisplay.textContent = commentCount;
+
+            // Kiürítjük a beviteli mezőt a következő kommenthez
+            commentInput.value = '';
+        }
+    });
+}
