@@ -66,3 +66,77 @@ nav a {
     text-transform: uppercase;
     transition: color 0.3s ease; /* Finom átmenet, amikor fölé viszed az egeret */
 }
+
+/* --- FŐ TARTALOM ÉS GRID --- */
+main {
+    padding: 2rem 5%;
+    max-width: 1200px;
+    margin: 0 auto; /* Középre igazítja az egész tartalmat a nagy képernyőkön */
+}
+
+/* Kiemelt hír (Hero) */
+.hero-section {
+    background-color: var(--surface-color);
+    padding: 3rem;
+    border-radius: 10px;
+    margin-bottom: 3rem;
+    border-left: 5px solid var(--primary-color);
+}
+
+.hero-section h2 {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+}
+
+.category-badge {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.read-more {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+/* Hír rács (Grid) beállítása */
+
+.news-grid {
+    display: grid;
+    /* Ez a sor a varázslat: automatikusan annyi oszlopot csinál, amennyi befér, 
+       de egy oszlop sosem lesz kisebb 300px-nél. */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+/* Cikk kártyák (Cards) */
+.news-card {
+    background-color: var(--surface-color);
+    border-radius: 8px;
+    overflow: hidden; /* Hogy a belső elemek ne lógjanak ki a lekerekítésből */
+    transition: transform 0.3s ease; /* Animáció az egérráhúzásra */
+}
+
+.news-card:hover {
+    transform: translateY(-5px); /* Kicsit felemelkedik a kártya, ha fölé viszed az egeret */
+}
+
+.card-content {
+    padding: 1.5rem;
+}
+
+.card-content h3 {
+    margin: 1rem 0;
+    font-size: 1.2rem;
+}
+
+.card-content p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
