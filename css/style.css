@@ -31,3 +31,38 @@ a {
 a:hover {
     color: var(--primary-color);
 }
+
+/* --- FEJLÉC ÉS NAVIGÁCIÓ --- */
+header {
+    background-color: var(--surface-color);
+    padding: 1rem 5%;
+    display: flex;
+    justify-content: space-between; /* A logó balra, a menü jobbra kerül */
+    align-items: center;            /* Függőlegesen középre igazítja őket */
+    border-bottom: 3px solid var(--primary-color); /* Egy vagány piros csík alulra */
+}
+
+/* Logó formázása */
+.logo {
+    font-size: 2rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--primary-color); /* A "NEWS" szó piros lesz */
+}
+
+/* Menü formázása */
+nav ul {
+    list-style: none; /* Felsorolás pöttyök eltüntetése */
+    display: flex;    /* A menüpontok egymás mellé tétele */
+    gap: 2rem;        /* Távolság a menüpontok között */
+}
+
+nav a {
+    font-weight: bold;
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    transition: color 0.3s ease; /* Finom átmenet, amikor fölé viszed az egeret */
+}
