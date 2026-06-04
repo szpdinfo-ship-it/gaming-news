@@ -140,3 +140,56 @@ main {
     color: var(--text-muted);
     font-size: 0.95rem;
 }
+
+/* --- CIKK OLDAL (ARTICLE) --- */
+.article-page {
+    /* A cikk szövege ne legyen túl széles, mert fárasztó olvasni */
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 2rem 5%;
+}
+
+.article-header h1 {
+    font-size: 2.5rem;
+    margin: 1rem 0;
+    line-height: 1.2;
+}
+
+.article-meta {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+}
+
+.article-hero-image {
+    margin-bottom: 2rem;
+}
+
+.article-body p {
+    font-size: 1.1rem;
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+/* Gombok stílusozása (Megosztás) */
+.article-footer {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--surface-color);
+}
+
+.btn {
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #b50710; /* Kicsit sötétebb piros hover esetén */
+}
