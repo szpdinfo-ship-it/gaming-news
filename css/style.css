@@ -75,8 +75,17 @@ main {
 }
 
 /* Kiemelt hír (Hero) */
+/* Kiemelt hír (Hero) */
 .hero-section {
-    background-color: var(--surface-color);
+    /* Trükk: Két hátteret adunk meg. Az első egy sötét, áttetsző színátmenet (overlay), 
+       a második maga a kép. A CSS fentről lefelé rétegel, így a szín lesz legfelül. */
+    background-image: linear-gradient(rgba(18, 18, 18, 0.65), rgba(18, 18, 18, 0.85)), 
+                      url('../assets/article_img/steamdeck.jpg');
+    
+    background-size: cover;       /* Teljesen kitölti a dobozt torzulás nélkül */
+    background-position: center;  /* Középre igazítja a képet */
+    
+    /* Az eddigi stílusok maradnak: */
     padding: 3rem;
     border-radius: 10px;
     margin-bottom: 3rem;
@@ -106,17 +115,10 @@ main {
     font-weight: bold;
 }
 
-/* Hír rács (Grid) beállítása */
 
-.news-grid {
-    display: grid;
-    /* Ez a sor a varázslat: automatikusan annyi oszlopot csinál, amennyi befér, 
-       de egy oszlop sosem lesz kisebb 300px-nél. */
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-    gap: 2rem;
-}
 
 /* Cikk kártyák (Cards) */
+
 .news-card {
     background-color: var(--surface-color);
     border-radius: 8px;
@@ -126,6 +128,12 @@ main {
 
 .news-card:hover {
     transform: translateY(-5px); /* Kicsit felemelkedik a kártya, ha fölé viszed az egeret */
+}
+
+.card-image {
+    width: 100%;
+    height: 180px;        /* Vagy amilyen magas kártyafejléceket szeretnél */
+    object-fit: cover;    /* Szépen levágja a kilógó részeket torzítás helyett */
 }
 
 .card-content {
@@ -164,6 +172,10 @@ main {
 }
 
 .article-hero-image {
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
     margin-bottom: 2rem;
 }
 
