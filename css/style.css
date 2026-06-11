@@ -15,21 +15,46 @@
     box-sizing: border-box;
 }
 
-/* Globális stílusok */
+/* Globális stílusok és háttér minta */
 body {
     background-color: var(--bg-color);
     color: var(--text-main);
     font-family: var(--font-family);
     line-height: 1.6;
+    position: relative; /* Ez kell ahhoz, hogy a tapétát le tudjuk rögzíteni */
+    min-height: 100vh;
 }
 
-a {
-    color: var(--text-main);
-    text-decoration: none;
+/* A halvány, ismétlődő kontroller tapéta */
+body::before {
+    content: "";
+    position: fixed; /* Fixáljuk, így görgetésnél is a helyén marad */
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    
+    /* A kép beállítása */
+    background-image: url('../assets/background.png');
+    background-repeat: repeat; /* Ismétlődjön a végtelenségig */
+    background-size: 100px;    /* A kontrollerek mérete (ezt nyugodtan írd át kisebbre/nagyobbra) */
+    
+    /* CSS Varázslat: Szín és halványítás */
+    filter: invert(1); /* Megfordítja a színeket: a fekete kontrollerből FEHÉR lesz */
+    opacity: 0.03;     /* Nagyon halványra vesszük (3% láthatóság), így diszkrét szürkés hatást ad */
+    
+    z-index: -1; /* Biztosítjuk, hogy minden szöveg és kártya MÖGÖTT legyen */
+    pointer-events: none; /* Ne zavarjon be a kattintásokba (pl. linkeknél) */
 }
 
-a:hover {
-    color: var(--primary-color);
+/* --- MENÜ HOVER JAVÍTÁS --- */
+.custom-nav-link {
+    color: var(--text-main) !important;
+    transition: color 0.3s ease;
+}
+
+.custom-nav-link:hover {
+    color: var(--primary-color) !important;
 }
 
 /* --- FEJLÉC ÉS NAVIGÁCIÓ --- */
@@ -118,7 +143,6 @@ main {
 
 
 /* Cikk kártyák (Cards) */
-
 .news-card {
     background-color: var(--surface-color);
     border-radius: 8px;
@@ -152,23 +176,59 @@ main {
 
 /* --- CIKK OLDAL (ARTICLE) --- */
 .article-page {
-    /* A cikk szövege ne legyen túl széles, mert fárasztó olvasni */
-    max-width: 80%;
+    max-width: 80%; /* Kicsit szélesebb, hogy kényelmesebb legyen */
     margin: 0 auto;
-    padding: 2rem 5%;
+    padding: 3rem 5%;
+}
+/* Maga a cikk doboza (áttetsző háttérrel és üveghatással) */
+.single-article {
+    background-color: rgba(0, 0, 0, 0.75); /* Fekete szín, 75%-os átlátszatlansággal */
+    padding: 2.5rem;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6); /* Lágy árnyék a térhatásért */
+    
+    /* EXTRA VARÁZSLAT: Elmossa (blur) a doboz alatti kontroller mintát */
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px); /* Safari böngészőkhöz */
+}
+/* --- MOBILOS FINOMHANGOLÁSOK --- */
+@media (max-width: 768px) {
+    .single-article {
+        padding: 1.5rem; /* Mobilon kisebb belső margó */
+    }
+    
+    .article-header h1 {
+        font-size: 2rem; /* Mobilon kicsit kisebb főcím */
+    }
+}
+
+/* Felülbíráljuk a globális header flex tulajdonságait, és függőlegesbe tesszük */
+.article-header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Mindent balra igazítunk */
+    gap: 0.8rem;             /* Egyenletes, szép távolság az elemek között */
+    margin-bottom: 2.5rem;
+    padding: 0;
+    background: none;
+    border-bottom: none;     /* Eltüntetjük a felesleges csíkokat */
 }
 
 .article-header h1 {
-    font-size: 2.5rem;
-    margin: 1rem 0;
-    margin-right: 1rem;
-    line-height: 1.2;
+    font-size: 2.8rem;       /* Kicsit nagyobb, hangsúlyosabb cím */
+    font-weight: 800;
+    line-height: 1.3;        /* Nagyobb sorköz, hogy ne érjenek össze a betűk */
+    margin: 0;
+    color: var(--text-main);
 }
 
 .article-meta {
     color: var(--text-muted);
-    font-size: 0.9rem;
-    margin-bottom: 2rem;
+    font-size: 0.95rem;
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    margin-top: 0.2rem;
 }
 
 .article-hero-image {
