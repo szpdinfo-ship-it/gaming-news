@@ -2,7 +2,7 @@
 :root {
     --bg-color: #121212;         /* Sötét háttér */
     --surface-color: #1e1e1e;    /* Kártyák/dobozok háttere */
-    --primary-color: #e50914;    /* Kiemelő szín (pl. gamer piros) */
+    --primary-color: #c20b14;    /* Kiemelő szín (pl. gamer piros) */
     --text-main: #f5f5f5;        /* Fő szövegszín */
     --text-muted: #a0a0a0;       /* Halványabb szöveg */
     --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
@@ -311,4 +311,79 @@ main {
     color: var(--text-muted);
     margin-bottom: 0.5rem;
     font-weight: bold;
+}
+
+/* --- HÍRLISTA KÁRTYÁK (HIREK.HTML) --- */
+.list-card {
+    background-color: rgba(0, 0, 0, 0.75);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: transform 0.3s ease;
+}
+
+.list-card:hover {
+    transform: translateY(-5px); /* Hover esetén kicsit felemelkedik */
+}
+
+.list-card-img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Nagyobb képernyőkön a kép fix szélességű lesz a bal oldalon */
+@media (min-width: 768px) {
+    .list-card-img {
+        width: 320px;
+        height: 100%; /* Kitölti a kártya magasságát */
+        min-height: 200px;
+    }
+}
+
+/* --- ALOLDALAK FEJLÉCE (HÍREK, TESZTEK STB.) --- */
+.page-header-glass {
+    background-color: rgba(20, 20, 20, 0.65); /* Nagyon sötét, de áttetsző alap */
+    border: 1px solid rgba(255, 255, 255, 0.05); /* Egy leheletvékony, elegáns keret */
+    border-radius: 15px;
+    padding: 2.5rem 3rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.header-desc-section {
+    border-left: 2px solid #444; 
+    padding-left: 2rem;
+}
+
+/* Mobilon a vonal ne oldalt legyen, hanem felül, mert a szöveg is a cím alá kerül */
+@media (max-width: 991px) {
+    .page-header-glass {
+        padding: 2rem 1.5rem;
+    }
+    .header-desc-section {
+        border-left: none;
+        border-top: 2px solid #444;
+        padding-left: 0;
+        padding-top: 1.5rem;
+    }
+}
+
+/* A hírek oldal főcíme monitoron */
+.page-main-title {
+    font-size: 3.2rem;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    white-space: nowrap; /* Megakadályozza, hogy a böngésző magától széttörje a szavakat */
+}
+
+/* Beillesztés a már meglévő mobilos média lekérdezésedbe (@media (max-width: 991px)) */
+@media (max-width: 991px) {
+    .page-main-title {
+        font-size: 2.2rem; /* Mobilon lecsökkentjük a méretet, így kényelmesen kifér egy sorba */
+        text-align: center; /* Mobilon opcionálisan középre is igazíthatod, ha úgy jobban tetszik */
+    }
 }
