@@ -69,3 +69,39 @@ if (commentForm) {
         }
     });
 }
+
+
+// --- JÁTÉKTESZTEK ABC SZERINTI RENDEZÉSE ---
+const sortSelect = document.getElementById('sort-select');
+const reviewsContainer = document.getElementById('reviews-container');
+
+if (sortSelect && reviewsContainer) {
+    sortSelect.addEventListener('change', (e) => {
+        const sortOrder = e.target.value; // Megnézzük, mit választott a user ('asc' vagy 'desc')
+        
+        if (!sortOrder) return; // Ha visszavált a "Válassz..." opcióra, nem csinálunk semmit
+
+        // Összegyűjtjük a kártyákat egy tömbbe, hogy a JS tudja őket rendezni
+        const cardsArray = Array.from(reviewsContainer.querySelectorAll('.review-card'));
+
+        // A tömb beépített sort() függvényével sorba állítjuk őket
+        cardsArray.sort((a, b) => {
+            // Kiolvassuk a data-title értékét, és csupa kisbetűssé alakítjuk az összehasonlításhoz
+            const titleA = a.getAttribute('data-title').toLowerCase();
+            const titleB = b.getAttribute('data-title').toLowerCase();
+
+            if (sortOrder === 'asc') {
+                // localeCompare: gondoskodik róla, hogy a magyar ékezetes betűk is jó helyre kerüljenek
+                return titleA.localeCompare(titleB, 'hu'); 
+            } else {
+                return titleB.localeCompare(titleA, 'hu');
+            }
+        });
+
+        // A varázslat: visszapakoljuk a rendezett kártyákat a konténerbe.
+        // Mivel az appendChild meglévő elemeknél mozgatást jelent, a kártyák fizikailag is helyet cserélnek a képernyőn!
+        cardsArray.forEach(card => {
+            reviewsContainer.appendChild(card);
+        });
+    });
+}
