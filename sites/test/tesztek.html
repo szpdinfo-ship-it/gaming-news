@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Játéktesztek | Gaming News</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Saját CSS -->
+    <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+    
+    <!-- BOOTSTRAP HAMBURGER MENÜ -->
+    <nav class="navbar navbar-expand-md navbar-dark px-4 py-3" style="background-color: var(--surface-color); border-bottom: 3px solid var(--primary-color);">
+        <div class="container-fluid" style="max-width: 1200px; margin: 0 auto;">
+            <a class="navbar-brand logo m-0" href="../index.html" style="font-size: 2rem; font-weight: 900; letter-spacing: 2px;">GAMING<span style="color: var(--primary-color);">NEWS</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-4 mt-3 mt-md-0">
+                    <li class="nav-item"><a class="nav-link custom-nav-link fw-bold text-uppercase" href="../../index.html">Főoldal</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link fw-bold text-uppercase" href="../hirek.html">Hírek</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link text-white fw-bold text-uppercase" style="text-decoration: overline; " href="tesztek.html">Tesztek</a></li>
+                    <li class="nav-item"><a class="nav-link custom-nav-link fw-bold text-uppercase" href="#">Fórum</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-5" style="max-width: 1000px;">
+        
+        <header class="page-header-glass d-flex flex-column flex-lg-row align-items-lg-center gap-4 gap-lg-5 mb-5">
+            <div class="header-title-section" style="min-width: 300px;">
+                <h1 class="fw-bold mb-0 text-uppercase page-main-title">
+                    Játék <span style="color: var(--primary-color);">Tesztek</span>
+                </h1>
+            </div>
+            <div class="header-desc-section flex-grow-1">
+                <p class="mb-0" style="color: #bbb; font-size: 1.15rem; line-height: 1.6;">
+                    Kipróbáltuk a legújabb megjelenéseket és a legnagyobb klasszikusokat. Olvasd el részletes elemzéseinket, mielőtt belevetnéd magad a kalandba!
+                </p>
+            </div>
+        </header>
+
+        <!-- Rendezősáv -->
+        <div class="d-flex justify-content-end mb-4">
+            <div class="d-flex align-items-center gap-3 bg-dark p-2 px-3 rounded" style="border: 1px solid #333;">
+                <label for="sort-select" class="text-white fw-bold mb-0 text-nowrap">Rendezés:</label>
+                <select id="sort-select" class="form-select form-select-sm bg-dark text-white" style="border-color: #555; cursor: pointer;">
+                    <option value="">Válassz...</option>
+                    <option value="asc">Név szerint (A-Z)</option>
+                    <option value="desc">Név szerint (Z-A)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Tesztek listája -->
+        <div id="reviews-container" class="d-flex flex-column gap-4">
+
+            <!-- Death Stranding -->
+            <article class="list-card review-card p-3 p-md-4 d-flex flex-column flex-md-row gap-4 align-items-center" data-title="Death Stranding">
+                <img src="../../assets/test_img/death_stranding.jpg" class="list-card-img" alt="Death Stranding" onerror="this.style.backgroundColor='#2a2a2a'; this.src='';">
+                <div class="w-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="category-badge">Akció-Kaland</span>
+                        <span style="color: var(--primary-color); font-weight: bold;">Értékelés: 9/10</span>
+                    </div>
+                    <h3 class="h4 fw-bold mb-3"><a href="death_stranding.html" class="custom-nav-link text-decoration-none">Death Stranding Director's Cut teszt</a></h3>
+                    <p style="color: var(--text-muted);">Hideo Kojima különleges, magával ragadó világa PC-n és konzolokon is bizonyítja, hogy a videójáték egy igazi művészeti ág.</p>
+                    <a href="death_stranding.html" class="read-more mt-2 d-inline-block">Tovább olvasom &rarr;</a>
+                </div>
+            </article>
+
+            <!-- God of War Ragnarök -->
+            <article class="list-card review-card p-3 p-md-4 d-flex flex-column flex-md-row gap-4 align-items-center" data-title="God of War Ragnarok">
+                <img src="../../assets/test_img/god_of_war.jpg" class="list-card-img" alt="God of War Ragnarök" onerror="this.style.backgroundColor='#2a2a2a'; this.src='';">
+                <div class="w-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="category-badge">Akció-Kaland</span>
+                        <span style="color: var(--primary-color); font-weight: bold;">Értékelés: 10/10</span>
+                    </div>
+                    <h3 class="h4 fw-bold mb-3"><a href="god_of_war.html" class="custom-nav-link text-decoration-none">God of War Ragnarök: Az északi eposz zseniális lezárása</a></h3>
+                    <p style="color: var(--text-muted);">Kratos és Atreus története az eddigi legérzelmesebb és legbrutálisabb fejezetéhez ért. Kötelező darab minden játékosnak.</p>
+                    <a href="god_of_war.html" class="read-more mt-2 d-inline-block">Tovább olvasom &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Minecraft -->
+            <article class="list-card review-card p-3 p-md-4 d-flex flex-column flex-md-row gap-4 align-items-center" data-title="Minecraft">
+                <img src="../../assets/test_img/minecraft.jpg" class="list-card-img" alt="Minecraft" onerror="this.style.backgroundColor='#2a2a2a'; this.src='';">
+                <div class="w-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="category-badge">Sandbox</span>
+                        <span style="color: var(--primary-color); font-weight: bold;">Értékelés: 9/10</span>
+                    </div>
+                    <h3 class="h4 fw-bold mb-3"><a href="minecraft.html" class="custom-nav-link text-decoration-none">Minecraft: A végtelen kreativitás birodalma</a></h3>
+                    <p style="color: var(--text-muted);">Több mint egy évtized után is a világ egyik legnépszerűbb játéka. Megnéztük, miért nem tudja megunni a szakma és a közösség.</p>
+                    <a href="minecraft.html" class="read-more mt-2 d-inline-block">Tovább olvasom &rarr;</a>
+                </div>
+            </article>
+
+            <!-- Super Mario Bros. Wonder -->
+            <article class="list-card review-card p-3 p-md-4 d-flex flex-column flex-md-row gap-4 align-items-center" data-title="Super Mario Bros Wonder">
+                <img src="../../assets/test_img/mario_wonder.jpg" class="list-card-img" alt="Super Mario Bros. Wonder" onerror="this.style.backgroundColor='#2a2a2a'; this.src='';">
+                <div class="w-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="category-badge">Platformer</span>
+                        <span style="color: var(--primary-color); font-weight: bold;">Értékelés: 9/10</span>
+                    </div>
+                    <h3 class="h4 fw-bold mb-3"><a href="mario_wonder.html" class="custom-nav-link text-decoration-none">Super Mario Bros. Wonder: A 2D-s platformerek új csúcsa</a></h3>
+                    <p style="color: var(--text-muted);">A Nintendo bebizonyította, hogy még mindig képes teljesen megreformálni a klasszikus formulát. Elképesztő ötletorgia.</p>
+                    <a href="mario_wonder.html" class="read-more mt-2 d-inline-block">Tovább olvasom &rarr;</a>
+                </div>
+            </article>
+
+            <!-- The Last of Us -->
+            <article class="list-card review-card p-3 p-md-4 d-flex flex-column flex-md-row gap-4 align-items-center" data-title="The Last of Us">
+                <img src="../../assets/test_img/last_of_us.jpg" class="list-card-img" alt="The Last of Us" onerror="this.style.backgroundColor='#2a2a2a'; this.src='';">
+                <div class="w-100">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <span class="category-badge">Túlélő</span>
+                        <span style="color: var(--primary-color); font-weight: bold;">Értékelés: 10/10</span>
+                    </div>
+                    <h3 class="h4 fw-bold mb-3"><a href="last_of_us.html" class="custom-nav-link text-decoration-none">The Last of Us Part I: Érzelmi hullámvasút mesteri köntösben</a></h3>
+                    <p style="color: var(--text-muted);">Joel és Ellie poszt-apokaliptikus utazása a mai napig az egyik legmeghatározóbb történet, amit valaha képernyőre vittek.</p>
+                    <a href="last_of_us.html" class="read-more mt-2 d-inline-block">Tovább olvasom &rarr;</a>
+                </div>
+            </article>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Gaming News - Minden jog fenntartva.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="../../js/main.js"></script>
+</body>
+</html>
