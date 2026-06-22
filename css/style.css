@@ -377,7 +377,6 @@ main {
     font-size: 3.2rem;
     letter-spacing: 1px;
     line-height: 1.1;
-    white-space: nowrap; /* Megakadályozza, hogy a böngésző magától széttörje a szavakat */
 }
 
 /* Beillesztés a már meglévő mobilos média lekérdezésedbe (@media (max-width: 991px)) */
