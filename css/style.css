@@ -386,3 +386,73 @@ main {
         text-align: center; /* Mobilon opcionálisan középre is igazíthatod, ha úgy jobban tetszik */
     }
 }
+
+/* =========================================
+   VILÁGOS MÓD (LIGHT MODE) FELÜLBÍRÁLÁSOK
+   ========================================= */
+
+body.light-mode {
+    /* Az alap színek felülírása */
+    --bg-color: #f0f2f5;       /* Világos szürke háttér */
+    --surface-color: #ffffff;  /* Fehér felületek */
+    --text-main: #222222;      /* Sötét betűk */
+    --text-muted: #666666;     /* Középszürke másodlagos szöveg */
+    
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}
+
+/* A kontrolleres tapéta inverziójának visszavonása, hogy látszódjon a fehér háttéren is */
+body.light-mode::before {
+    filter: invert(0); 
+    opacity: 0.05;
+}
+
+/* Az üveghatású dobozok (Cikkek, Hírlista, Fórum kártyák) világosítása */
+body.light-mode .single-article,
+body.light-mode .list-card,
+body.light-mode .page-header-glass {
+    background-color: rgba(255, 255, 255, 0.85); /* Fehér, áttetsző doboz */
+    border: 1px solid rgba(0, 0, 0, 0.05);       /* Nagyon halvány sötét keret */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);  /* Lágyabb árnyék */
+}
+
+/* A Bootstrap navbar világosítása */
+body.light-mode .navbar {
+    background-color: #ffffff !important;
+    border-bottom: 3px solid var(--primary-color) !important;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* A navbar linkek színe világos módban */
+body.light-mode .navbar .custom-nav-link {
+    color: #333 !important;
+}
+body.light-mode .navbar .custom-nav-link:hover {
+    color: var(--primary-color) !important;
+}
+body.light-mode .navbar-brand.logo {
+    color: #222 !important;
+}
+/* Kivétel világos módban: A főoldali nagy hír (hero-section) szövege maradjon fehér, 
+   mivel a háttérképe fixen sötét. */
+body.light-mode .hero-section h2,
+body.light-mode .hero-section p {
+    color: #ffffff !important;
+}
+
+/* Kártyák címének (h3) sötétítése világos módban, hogy jól olvashatók legyenek a fehér háttéren */
+body.light-mode .news-card h3,
+body.light-mode .news-card h3 a {
+    color: #222222 !important;
+}
+body.light-mode {
+    /* Az alap színek felülírása */
+    --bg-color: #f0f2f5;       
+    --surface-color: #ffffff;  
+    --text-main: #111111;      /* A fő szöveg legyen szinte teljesen fekete */
+    --text-muted: #414141;     /* JAVÍTVA: Jóval sötétebb szürke a jobb olvashatóságért */
+    
+    background-color: var(--bg-color);
+    color: var(--text-main);
+}

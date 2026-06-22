@@ -71,37 +71,33 @@ if (commentForm) {
 }
 
 
-// --- JÁTÉKTESZTEK ABC SZERINTI RENDEZÉSE ---
-const sortSelect = document.getElementById('sort-select');
-const reviewsContainer = document.getElementById('reviews-container');
+// --- SÖTÉT / VILÁGOS MÓD VÁLTÓ (GLOBÁLIS) ---
+const themeToggleBtn = document.getElementById('theme-toggle');
+const body = document.body;
 
-if (sortSelect && reviewsContainer) {
-    sortSelect.addEventListener('change', (e) => {
-        const sortOrder = e.target.value; // Megnézzük, mit választott a user ('asc' vagy 'desc')
+// 1. LÉPÉS: Azonnal alkalmazzuk a mentett témát (függetlenül a gombtól)
+const savedTheme = localStorage.getItem('theme');
+
+if (savedTheme === 'light') {
+    body.classList.add('light-mode');
+    // Ha az adott oldalon be van téve a gomb, átírjuk a szövegét
+    if (themeToggleBtn) {
+        themeToggleBtn.innerHTML = '🌙 Sötét mód';
+    }
+}
+
+// 2. LÉPÉS: Gombnyomás esemény (csak ha az adott oldalon létezik a gomb)
+if (themeToggleBtn) {
+    themeToggleBtn.addEventListener('click', () => {
+        body.classList.toggle('light-mode'); // Ráteszi, vagy leveszi az osztályt
         
-        if (!sortOrder) return; // Ha visszavált a "Válassz..." opcióra, nem csinálunk semmit
-
-        // Összegyűjtjük a kártyákat egy tömbbe, hogy a JS tudja őket rendezni
-        const cardsArray = Array.from(reviewsContainer.querySelectorAll('.review-card'));
-
-        // A tömb beépített sort() függvényével sorba állítjuk őket
-        cardsArray.sort((a, b) => {
-            // Kiolvassuk a data-title értékét, és csupa kisbetűssé alakítjuk az összehasonlításhoz
-            const titleA = a.getAttribute('data-title').toLowerCase();
-            const titleB = b.getAttribute('data-title').toLowerCase();
-
-            if (sortOrder === 'asc') {
-                // localeCompare: gondoskodik róla, hogy a magyar ékezetes betűk is jó helyre kerüljenek
-                return titleA.localeCompare(titleB, 'hu'); 
-            } else {
-                return titleB.localeCompare(titleA, 'hu');
-            }
-        });
-
-        // A varázslat: visszapakoljuk a rendezett kártyákat a konténerbe.
-        // Mivel az appendChild meglévő elemeknél mozgatást jelent, a kártyák fizikailag is helyet cserélnek a képernyőn!
-        cardsArray.forEach(card => {
-            reviewsContainer.appendChild(card);
-        });
+        // Ellenőrizzük az aktív módot, és mentjük a memóriába
+        if (body.classList.contains('light-mode')) {
+            localStorage.setItem('theme', 'light');
+            themeToggleBtn.innerHTML = '🌙 Sötét mód';
+        } else {
+            localStorage.setItem('theme', 'dark');
+            themeToggleBtn.innerHTML = '☀️ Világos mód';
+        }
     });
 }
