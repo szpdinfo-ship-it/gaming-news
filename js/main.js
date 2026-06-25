@@ -71,28 +71,26 @@ if (commentForm) {
 }
 
 
-// --- SÖTÉT / VILÁGOS MÓD VÁLTÓ (GLOBÁLIS) ---
-const themeToggleBtn = document.getElementById('theme-toggle');
-const body = document.body;
+// --- SÖTÉT / VILÁGOS MÓD VÁLTÓ (ROOT SZINTEN) ---
 
-// 1. LÉPÉS: Azonnal alkalmazzuk a mentett témát (függetlenül a gombtól)
+//Ez megfogja a weboldalad legfelső, mindent átfogó elemét (ez maga a <html> tag). 
+// Ide fogjuk rárakni a .light-mode "címkét", hogy az egész oldalra érvényes legyen.
+const root = document.documentElement; 
+const themeToggleBtn = document.getElementById('theme-toggle');
 const savedTheme = localStorage.getItem('theme');
 
 if (savedTheme === 'light') {
-    body.classList.add('light-mode');
-    // Ha az adott oldalon be van téve a gomb, átírjuk a szövegét
+    root.classList.add('light-mode'); // Itt is root van!
     if (themeToggleBtn) {
         themeToggleBtn.innerHTML = '🌙 Sötét mód';
     }
 }
 
-// 2. LÉPÉS: Gombnyomás esemény (csak ha az adott oldalon létezik a gomb)
 if (themeToggleBtn) {
     themeToggleBtn.addEventListener('click', () => {
-        body.classList.toggle('light-mode'); // Ráteszi, vagy leveszi az osztályt
+        root.classList.toggle('light-mode'); // Itt is root van!
         
-        // Ellenőrizzük az aktív módot, és mentjük a memóriába
-        if (body.classList.contains('light-mode')) {
+        if (root.classList.contains('light-mode')) {
             localStorage.setItem('theme', 'light');
             themeToggleBtn.innerHTML = '🌙 Sötét mód';
         } else {
