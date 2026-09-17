@@ -1,0 +1,15 @@
+{
+  "menu.new_game": "New Game",
+  "menu.continue": "Continue",
+  "menu.settings": "Settings",
+  "menu.quit": "Quit",
+  "hud.health": "Health: {0}/{1}",
+  "hud.level_up": "<color=#ffcc00>Level {0} reached!</color>",
+  "hud.gold_picked": "You picked up %d gold.",
+  "quest.title": "The Broken Lantern",
+  "quest.objective": "Find the lamp keeper's missing key.",
+  "quest.complete": "Quest complete: {questName}",
+  "dialog.merchant_greet": "Welcome, traveler.\nWhat can I get you?",
+  "error.save_failed": "Could not save the game. Free up some space and try again.",
+  "confirm.overwrite": "Overwrite save slot {slot}?"
+}

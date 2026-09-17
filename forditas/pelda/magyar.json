@@ -1,0 +1,15 @@
+{
+  "menu.new_game": "Új játék",
+  "menu.continue": "Folytatás",
+  "menu.settings": "Beállítások",
+  "menu.quit": "Kilépés",
+  "hud.health": "Életerő: {0}/{1}",
+  "hud.level_up": "<color=#ffcc00>Elérted a(z) {0}. szintet!</color>",
+  "hud.gold_picked": "Felvettél %d aranyat.",
+  "quest.title": "A törött lámpás",
+  "quest.objective": "Találd meg a lámpagondozó elveszett kulcsát.",
+  "quest.complete": "Küldetés teljesítve: {questName}",
+  "dialog.merchant_greet": "Üdv, utazó!\nMit adhatok?",
+  "error.save_failed": "Nem sikerült menteni a játékot. Szabadíts fel helyet, és próbáld újra.",
+  "confirm.overwrite": "Felülírod a(z) {slot}. mentési helyet?"
+}
